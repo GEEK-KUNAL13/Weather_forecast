@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Weather Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+     <link rel="stylesheet" href="style.css">
+   
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div id="weather-app" class="w-full max-w-4xl mx-auto text-white">
+        
+        <!-- Search Bar -->
+        <div class="mb-6 flex flex-col sm:flex-row gap-4">
+            <input type="text" id="city-input" class="w-full flex-grow px-4 py-3 rounded-full text-gray-800 bg-white/90 focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 placeholder-gray-500" placeholder="Enter city name...">
+            <button id="search-btn" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 shadow-lg">Search</button>
+            <button id="location-btn" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 shadow-lg flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                </svg>
+                Current Location
+            </button>
+        </div>
+
+        <!-- Main Weather Display -->
+        <div id="weather-display" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- Current Weather Card -->
+            <div id="current-weather" class="weather-card glass-effect p-6 rounded-2xl flex flex-col items-center text-center">
+                <h2 id="city-name" class="text-3xl font-bold">City Name</h2>
+                <p id="weather-description" class="text-lg capitalize mb-4">Weather Description</p>
+                <div id="weather-icon" class="w-32 h-32 mb-4">
+                    <!-- SVG Icon will be injected here -->
+                </div>
+                <p id="temperature" class="text-7xl font-bold">--°C</p>
+            </div>
+
+            <!-- Additional Details Card -->
+            <div id="details" class="weather-card glass-effect p-6 rounded-2xl grid grid-cols-2 gap-4 text-center">
+                <div class="p-4 bg-white/10 rounded-lg">
+                    <h3 class="font-semibold text-lg">Humidity</h3>
+                    <p id="humidity" class="text-2xl">--%</p>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg">
+                    <h3 class="font-semibold text-lg">Wind Speed</h3>
+                    <p id="wind-speed" class="text-2xl">-- m/s</p>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg">
+                    <h3 class="font-semibold text-lg">Feels Like</h3>
+                    <p id="feels-like" class="text-2xl">--°C</p>
+                </div>
+                <div class="p-4 bg-white/10 rounded-lg">
+                    <h3 class="font-semibold text-lg">Pressure</h3>
+                    <p id="pressure" class="text-2xl">-- hPa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div>
+            <h3 class="text-2xl font-bold mb-4">5-Day Forecast</h3>
+            <div id="forecast" class="forecast-container flex gap-4 overflow-x-auto pb-4">
+                <!-- Forecast cards will be injected here -->
+            </div>
+        </div>
+
+        <!-- Message Box for errors/info -->
+        <div id="message-box" class="hidden fixed top-5 right-5 bg-red-500 text-white py-2 px-4 rounded-lg shadow-lg animate-pulse">
+            <p id="message-text"></p>
+        </div>
+    </div>
+     <script src="script.js"></script> 
+</body>
+</html>
